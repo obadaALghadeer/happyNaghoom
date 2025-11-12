@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>💌 هدية غرامية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- الخط العربي الغرامي -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="love letter 2.css" />
+  <style>
+    /* تطبيق الخط العربي على جميع نصوص الرسالة */
+    .letter .words {
+      font-family: 'Amiri', serif !important;
+      font-size: 15px;
+      line-height: 1.5;
+      text-align: center;
+    }
+    
+    /* يمكن تعديل حجم الزرول أو الرسالة إذا تحب */
+    body {
+      font-family: 'Amiri', serif;
+    }
+  </style>
+</head>
+<body>
+  <audio id="backgroundMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+<video id="surpriseVideo" width="640" height="360" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%);" autoplay muted>
+  <source src="video.mp4" type="video/mp4">
+  متصفحك لا يدعم عرض الفيديو.
+</video>
+
+  
+  <div class="envlope-wrapper">
+    <div id="envelope" class="close">
+      <div class="front flap"></div>
+      <div class="front pocket"></div>
+      <div class="letter">
+        <div class="words line1">نغومتي</div>
+        <div class="words line2">لا السيف يفعل بي ما أنت فاعلة</div>
+        <div class="words line3">ولا لقاء عدوي مثل لقياك</div>
+        <div class="words line4">كل عام وأنت بخير، بحبك</div>
+      </div>
+      <div class="hearts">
+        <div class="heart a1"></div>
+        <div class="heart a2"></div>
+        <div class="heart a3"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reset">
+    <button id="open">Open</button>
+    <button id="reset">Close</button>
+  </div>
+  
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <audio id="backgroundMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+
+<script>
+  // تشغيل الموسيقى بعد 1000 ملي ثانية (1 ثانية)
+  setTimeout(function() {
+    var music = document.getElementById("backgroundMusic");
+    music.play().catch(function(error){
+        console.log("الموسيقى لم تشتغل تلقائياً بسبب قيود المتصفح:", error);
+    });
+  }, 1000); // 1000 ملي ثانية = 1 ثانية
+</script>
+
+  <script src="love letter 2.js"></script>
+  <script>
+  // تشغيل الموسيقى عند فتح المغلف
+  $('#open').click(function() {
+      var music = document.getElementById("backgroundMusic");
+      music.play().catch(function(error){
+          console.log("الموسيقى لم تشتغل تلقائياً:", error);
+      });
+
+      // فتح المغلف
+      $('#envelope').removeClass('close').addClass('open');
+  });
+
+  // إيقاف الموسيقى عند الضغط على زر Close
+  $('#reset').click(function() {
+      var music = document.getElementById("backgroundMusic");
+      music.pause();
+      music.currentTime = 0; // إعادة البداية
+      $('#envelope').removeClass('open').addClass('close');
+  });
+</script>
+<script>
+  // تشغيل الموسيقى عند فتح المغلف
+  $('#open').click(function() {
+      var music = document.getElementById("backgroundMusic");
+      music.play().catch(function(error){
+          console.log("الموسيقى لم تشتغل تلقائياً:", error);
+      });
+
+      $('#envelope').removeClass('close').addClass('open');
+  });
+
+  
+</script>
+<script>// counter.js
+
+// عدّاد لعدد الضغطات على زر Open
+let openCount = 0;
+
+// اختيار زر Open
+const openButton = document.getElementById("open");
+
+// إضافة حدث عند كل نقرة على الزر
+openButton.addEventListener("click", function() {
+    openCount++;
+    console.log("تم الضغط على الزر " + openCount + " مرات");
+
+    // إذا وصلنا للضغط الرابع
+    if(openCount >= 3){
+        // إعادة تعيين العداد
+        openCount = 0;
+
+        // الانتقال إلى صفحة الفيديو
+        window.location.href = "video.html";
+    }
+});
+</script>
+
+
+</body>
+</html>
